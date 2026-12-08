@@ -42,10 +42,10 @@ button,input{font:inherit;color:inherit}
 @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.12)}30%{transform:scale(1)}45%{transform:scale(1.08)}}
 .door{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;transition:transform 1.3s cubic-bezier(.6,.05,.25,1)}
 .open .door{transform:rotateY(-112deg)}
-.face{position:absolute;inset:0;border-radius:6px;backface-visibility:hidden;background:#f3e6d6;box-shadow:0 18px 40px -16px #000a,inset -10px 0 24px #7a1a3312;display:grid;place-items:center}
-.face::before{content:"";position:absolute;inset:12px;border-radius:3px;border:1px solid #7a1a3340}
-.face span{font-size:clamp(58px,17vw,80px);line-height:1;color:#7a1a33}
-.back{position:absolute;inset:0;border-radius:6px;transform:rotateY(180deg);backface-visibility:hidden;background:#e4d3c0}
+.face{position:absolute;inset:0;border-radius:6px;backface-visibility:hidden;background:radial-gradient(circle at 22% 14%,#ffffff1c,transparent 45%),repeating-linear-gradient(97deg,#00000007 0 2px,transparent 2px 6px),linear-gradient(160deg,#d3ab80,#c39a6d 60%,#b58a5f);box-shadow:0 18px 40px -16px #000a,inset -10px 0 24px #00000018;display:grid;place-items:center}
+.face::before{content:"";position:absolute;inset:12px;border-radius:3px;border:1px solid #5b122650}
+.face span{font-size:clamp(58px,17vw,80px);line-height:1;color:#5b1226;text-shadow:0 1px 0 #ffffff30}
+.back{position:absolute;inset:0;border-radius:6px;transform:rotateY(180deg);backface-visibility:hidden;background:linear-gradient(90deg,#a47a52,#b88e64)}
 .seal{position:absolute;right:calc(9% - 11px);top:calc(50% - 22px);width:44px;height:44px;border:0;padding:0;background:none;cursor:pointer;display:grid;place-items:center;z-index:3;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .4s}
 .seal svg{width:22px;fill:#c41e3f;filter:drop-shadow(0 1px 1px #0004);animation:beat 1.8s ease-in-out infinite}
 .seal:hover{transform:scale(1.15)}
@@ -77,6 +77,7 @@ button,input{font:inherit;color:inherit}
     </div>
     <button class="seal" id="seal" aria-label="Türchen öffnen"><svg viewBox="0 0 24 24"><use href="#heart"/></svg></button>
   </div>
+  <div class="slot" id="slot"><div class="slotIn" id="slotIn"></div></div>
   <form class="lock" id="lock" autocomplete="off">
     <label for="pw">Das Türchen ist verschlossen. Wie lautet das Passwort?</label>
     <div class="row">
@@ -89,6 +90,10 @@ button,input{font:inherit;color:inherit}
 </section>
 
 <style>
+.slot{display:grid;grid-template-rows:0fr;width:min(92vw,470px);margin-top:-14px;transition:grid-template-rows 2.2s cubic-bezier(.35,0,.2,1)}
+.slot.out{grid-template-rows:1fr}
+.slotIn{overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;min-height:0;padding:0 10px}
+.slotIn .letter{margin:0 0 46px;text-align:left}
 .gift{display:none;padding:10px max(5vw,16px) 80px;max-width:760px;margin:0 auto}
 .gift.show{display:block;animation:rise .9s ease both}
 @keyframes rise{from{opacity:0;transform:translateY(30px)}}
@@ -132,7 +137,7 @@ button,input{font:inherit;color:inherit}
   const AB = new Date(2026, 11, 20);          // 20. Dezember 2026
 
   // 🔒 Verschlüsselter Inhalt (wird vom Build-Skript eingesetzt)
-  const P = {"salt":"+W2w9I51vGXuv+/F9QfrcA==","iter":250000,"iv":"6OOYILua3xIOhZRF","ct":"gl8SSH2O0v9z6F+5IGF+IvhKgJ8kJgfvuJQuUePlhl5JJFJhU5w4GbYRG7DkTPZ79iHa0WYIaz+2UgWJrhic3rIfIwdrae2rECXartDYWJv16MOQGiJoIXN8/0QB7n5DqLGJ0EjKCnpioqjrRnAwNlptYOTpAngRZHwoaGUOgLOIyn/ZmPporCC6OEtXTLLGrwHMR05uHGC2CIyvdPUy7G6FsXxQ0uH59nh8i28IkNHTQi9/vVfERlp849blBjPaheJPLhMrPBi+zmVlUuKLNplyC6EX4IBFf+Sv/8aDWlEzQwMyvKtVTNcATCyTrL/XWRDx4jDXdfli8mVlQ0OEbic913O4ku7/k9YmpuDmbUU4kYb5bvlFWJwhepj2X3aXFlnToAL80MCQQtUWUp3aqKo0RTa/0ElijLpv0MmLsKo755v+zxy0ftN5SEXqANMA4nCZw5JBRrcs5ODnmg5aWXzf+YV/jiOmR5Mgq3UoZntcG5o1IPJr5t+nu+3VzQhIbAq6oScS4EDrh33j9BfYkDkF1O53dJRMJowdYfkvgyYjMHUlFgi/wVTbnlbtBi1xQ6UlIjxo4UCWzGg6rQxc4Fs2gXf9kT/oEpL6N4AfwNWUwPJ+l++tPLvzYJgfsKRGo+okeQp/n2Gl6jwDmb3NExNWpSDQbyd+TeqrHX8qlHRF3HiSnaEKs8ODEtowJIaOkH/EAlOuMsyN8P/zaUcYp04/ET/HaQG6gH+VfyR1zrWm+WUmBmrebHf26xmgA3Hdf/EaUBeiHqDm7MtxEFuNapYkZb1EyRN50SlJ1taquiJa4WKWPjMSnQOb2U0i0ZBgpr0ahuvcPE5/6offWnlFRnarWU/8rU5cOwkPkaK5MzeWLCU41u9Rw77OAFMqrZrMuF+7yZ1oh1jidIOHTi06DtFBnhlIE2h4cSChNN9xuOx+JeR24StCJZ7WZfLLr3rw5uMRvgpzv2S/wDva3EhjbTjwVejwIPdiig/LIshFTQkohYc4LpDQOXy3PRNgY5sPljj1Tb52A1x2fhgAAa+BBFTMB7ZGE6LPdAX6a13Lbb44faBH+Ucbl9Ep1e+VcRVSoU+COP8xKB4FhXq6884uWxesnqP8C00OBIvrUN1ifBfj3Cqa2aoVfeKBfiGbLH2+0wfwKpoP5XX/bx7mp+I+1jEpeqp6u3xCJ3qJ1Gb+7ffHFv61uZ9RCjfAMeuuXxRWGtAc3NbB7UubKfW7v6eUlhvsL7Aj3EwThr0AJz0jHm1CIWXfSn4fBCVLXdc07A/ntjqSA6EKEcGZpt9PkdUG6JJVBoF2t85MGK3Qh+HKaVlnRbx3WRdm0u8IEYc++kWa2n9eEWQVX+0wdHAUvYflF5ju9dKxxabtKqwgVMAApELLkLIJpOsJcBZ9H/vYpZZ6cuMo+G9kZQ6P9ahLrwMELt9HLgWEVBwXOIqILLDzwi4qhcGFxGSY3AQklQUZBnrGdA2vhvpDbG+23gYUn7/QXEPyMiuDx2zkvrQYgCLRlbdxEpHeeQpWvM3RJYqfkxOF4k6v38J8Vh7Dx5sl33Ez5T+m9VCVodrT1Cyy1fHfzoMSDunk9NcngJ9/EpP0y8xRbLDAgYc60D77YDTjFb7sB7jCzGiUebWyQAEx9A==","video":null};
+  const P = {"salt":"+W2w9I51vGXuv+/F9QfrcA==","iter":250000,"iv":"fcdz/bXJwE4XYLue","ct":"AvM2ALeP5u+Fgx7bAxlUun4zCJUMBlJDoVpNuvEvswWmZ3mLxAvFdXJ8hMhjdWnQe2mLY2brVuSQyjc2xbOcq9ZE5p4LdjbCaLHT7dQJCeYtIxQiAY00g+wbVs15jREJFwp1xp7eIsK0140UHncQ4myzvHMPnPIfjeG75esEAVkrZ92F0vldsc405XTFbS8tvKDDS1JnPLX+f0jZewdk49XgzZTPFKkMWosl/Wh+iJIfpHHjJedaZU3Ork9QdHGVG8tomXRAOlDIWhZ0tRB4Ke+GOLtl/6BfXCUR+yvhLaOdWjEOG5c9ko5XLeIPExNnfnhv+f2l9cmND2gGTzbvBBhKM0SIota9JivYpiBRWc66Hn7xYL37z39FtcytXemrSVgNiJNy+A+6Jm3Nds5K1HDt+8XKgeODxeMvDYOiIe7+HJsLqM55zPdVYmj42oMZmOm+yp2adqiLKUZ67p/zgXBj8Qpev/xYzWz+fpcIjflDktMbEmdXxCbithrsZ/NdCLfGXW9LxI2g9AsFP4ArO1SAKChFzmVBIDL/okXZ2Tjv7D+AjEeekxbG6pydza4urQayn35QKeVwDWTjHJA1QhwlgP0SoxC6O4II6NdHVdtng14lgL4SMmslBem1WoeDyAN+6NydiePHbVEKl+DElwXl/0V0cbHNWX03AfAD2G2om7+8BT01gcEcHJoM0C/uFvLN0+Cfbfttfye1yXcoA0hmB8PpxTDw+NVbu4JbRiZnKlLfqOjsNGJmOP5OFMl0gWmsMwpsEqMJxEVyIs5ddPgizaOkWRckD3ACfO8mLsBNYwd7eBBg8h90Vc3Ar7GLI8YJ9CP+H07/fJcOhk4tiKmNV28EzLeJXd7hfnkhSin8Zk7afKVLh8GhT2W4Vjy0+57Q4Sq37Wn3wpREeneFWVM2Uubur8ZavzZlSOk9y2hP2Z2or+qfh1D440XOt0U/AEMMGOjdFqAcyK/X1ycCH91wbR2zIk5OnPRfnfjexONUOnfPwEfFQRDTD5lSdw/whviV5aFgdZEiji0RYyccXYxHdtRuCSrE9/Hs+7+OFGdaa4lpHQYwAmhH1vxdNy/VjGqjTNtdTLQr1rcgnPcnpjmGWT4FjNR2lyPn+asfymb/J3SbsT7oZ2ZnLFvAJWpKACnipi+68XdDRW0Roe2ezjPra2Ga+XYIVeoP/fkbNP00Z3bbFvTa0BXcY3iZ1K+Q9x6hjlfvEmM1g7ug7FTjk6DX5Yssr88Y4quaqbwfBcs/IWkENv6tHubPLFid7HMwzesEwUJZefsbO/k6mTlD98NHKrSwTsZvtP2HZYRN07bG5X7vS5RCBGD22WipzZyKDnQEU9rYaf8R1sac3BbTcCTRSw212XPQeyT+XoraLwO6R1sjgIGD1wFJpXaOdIoPo456JFx4PeDX/f8xpuHd5S9rL1UTbJgsR0Y0JYzLuXL0Ytvrqqu6ed94CHF1iXaHT3KUDabEGcTKHL5fBpqC4C1UZ7bNHO3CSbk4Giy0qAJgeSRgOdq47oPJM7K0/Kra84RfkPC6dM0+V2jZB0nJQKa5cCrB2sId2GeZHxb3X+Qehx3Ck2Dv3+O04/Bar73CzMEqaZCbAHzU/SEd0Tf428W/75uxvn+cuuVWEw==","video":null};
   const STORE = 'advent.k';
 
   const $ = id => document.getElementById(id);
@@ -159,6 +164,7 @@ button,input{font:inherit;color:inherit}
     const raw = new Uint8Array(await crypto.subtle.exportKey('raw', k));
     ls.set(STORE, btoa(String.fromCharCode(...raw)));
     gift.innerHTML = html;
+    $('slotIn').appendChild(gift.querySelector('.letter'));
     setupGift();
     stage.classList.remove('locked');
     if (SPERRE && daysLeft() > 0) hint.textContent = 'Dein Türchen zum 4. Advent';
@@ -257,8 +263,18 @@ button,input{font:inherit;color:inherit}
     const r = stage.getBoundingClientRect();
     setTimeout(() => burst(r.left + r.width / 2, r.top + r.height / 2, 46), 450);
     setTimeout(() => burst(r.left + r.width / 2, r.top + r.height / 2, 24), 1100);
-    setTimeout(() => gift.classList.add('show'), 1500);
-    setTimeout(() => gift.scrollIntoView({ behavior: still ? 'auto' : 'smooth' }), 2400);
+    const slot = $('slot');
+    setTimeout(() => {
+      const y = scrollY + stage.getBoundingClientRect().bottom - innerHeight * 0.32;
+      scrollTo({ top: Math.max(0, y), behavior: still ? 'auto' : 'smooth' });
+    }, 1300);
+    setTimeout(() => slot.classList.add('out'), 1900);
+    setTimeout(() => {
+      gift.classList.add('show');
+      const r2 = slot.getBoundingClientRect();
+      burst(r2.left + r2.width / 2, Math.min(innerHeight - 40, r2.bottom - 40), 18);
+    }, 4000);
+    setTimeout(() => scrollTo({ top: scrollY + slot.getBoundingClientRect().top - innerHeight * 0.08, behavior: still ? 'auto' : 'smooth' }), 4600);
     if (!still) setInterval(floatOne, 900);
   }
   seal.addEventListener('click', openDoor);
