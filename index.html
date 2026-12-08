@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Türchen zum 4. Advent</title>
+<meta name="claude:search" content="Ein einzelnes Adventskalender-Türchen zum vierten Advent als Webseite, mit Passwort geschützt. Man schließt es auf, tippt auf ein Wachssiegel, die grüne Tür mit goldener 20 schwingt auf, Herzen fliegen heraus und dahinter liegen ein handgeschriebener Brief und ein Video mit einem Lied. Weinroter Nachthimmel mit Schneefall, wie eine digitale Weihnachtskarte.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: zärtlich, festlich, leise – ein Geschenk, kein Werbeplakat
+   IDEA: ein echtes Adventskalender-Türchen, mit Wachsherz versiegelt
+   PICTURE: die bemalte Tür mit goldener 20, die aufschwingt und Licht und Herzen freigibt
+   COLOUR and TYPE: Weinrot-Nacht, Tannengrün, Blattgold, Rosé für Herzen · Young Serif + Kalam (Handschrift)
+   LAYOUT: Bildschirm 1 nur die Tür; danach Brief und Video in einer ruhigen Spalte */
+:root{color-scheme:dark;--bg:#3a0a17;--bg2:#5b1226;--fir:#1f4a37;--fir2:#2b6049;--gold:#e9c47e;--rose:#ff86a6;--snow:#fff3ee;--ink:#4a0f20;--wood:#6d3b24}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{background:var(--bg)}
+body{background:radial-gradient(120% 80% at 50% 0%,var(--bg2),var(--bg) 70%) fixed;color:var(--snow);font:17px/1.55 "Young Serif",Georgia,serif;overflow-x:clip;min-height:100svh}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main{position:relative;z-index:1}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<main>
+
+<style>
+.hero{min-height:100svh;display:grid;place-items:center;align-content:center;gap:clamp(14px,3vh,26px);padding:28px 16px 40px;text-align:center}
+.hero h1{margin:0;font-weight:400;font-size:clamp(30px,6vw,46px);line-height:1.05;text-wrap:balance}
+.hero p.sub{margin:0;font-family:Kalam,cursive;font-size:20px;color:var(--gold)}
+.stage{position:relative;width:min(74vw,330px);aspect-ratio:3/4.3;perspective:1400px}
+.frame{position:absolute;inset:-14px;border-radius:14px 14px 8px 8px;background:linear-gradient(160deg,#8a4c2e,var(--wood) 60%,#4f2917);box-shadow:0 30px 60px -20px #0009,inset 0 0 0 2px #ffffff14}
+.inside{position:absolute;inset:0;border-radius:8px;overflow:hidden;background:radial-gradient(circle at 50% 45%,#fff2c9,var(--gold) 30%,#c9566f 75%,#7a1a33);display:grid;place-items:center;box-shadow:inset 0 0 40px #0006}
+.inside svg{width:46%;fill:var(--snow);filter:drop-shadow(0 0 18px #fff8);transform:scale(.2);opacity:0;transition:transform .9s cubic-bezier(.3,1.6,.5,1) .5s,opacity .4s .5s}
+.open .inside svg{transform:scale(1);opacity:1;animation:beat 1.4s ease-in-out 1.6s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.12)}30%{transform:scale(1)}45%{transform:scale(1.08)}}
+.door{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;transition:transform 1.3s cubic-bezier(.6,.05,.25,1)}
+.open .door{transform:rotateY(-112deg)}
+.face{position:absolute;inset:0;border-radius:8px;backface-visibility:hidden;background:linear-gradient(115deg,var(--fir2),var(--fir) 55%,#173a2b);box-shadow:inset 0 0 0 1px #ffffff1f,inset -10px 0 24px #0004;display:grid;grid-template-rows:1fr auto 1fr;padding:9% 10%}
+.back{position:absolute;inset:0;border-radius:8px;transform:rotateY(180deg);backface-visibility:hidden;background:linear-gradient(90deg,#173a2b,#244f3d)}
+.panel{border:1.5px solid #e9c47e66;border-radius:6px;box-shadow:inset 0 0 0 5px #00000014}
+.num{margin:10% 0;display:grid;place-items:center}
+.num span{display:grid;place-items:center;width:58%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3a7358,var(--fir));border:2px solid var(--gold);font-size:clamp(46px,14vw,68px);color:var(--gold);text-shadow:0 2px 0 #0005,0 0 14px #e9c47e55;line-height:1}
+.knob{position:absolute;right:7%;top:50%;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff0c4,var(--gold) 50%,#8b6a2c);box-shadow:0 2px 3px #0007}
+.seal{position:absolute;right:-30px;top:calc(50% - 30px);width:62px;height:62px;border:0;border-radius:50%;cursor:pointer;background:radial-gradient(circle at 38% 32%,#e0445f,#a5132f 60%,#6f0b20);box-shadow:0 6px 14px #0008,inset 0 -3px 6px #0005,inset 0 2px 4px #fff3;display:grid;place-items:center;z-index:3;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .4s;animation:glow 2.2s ease-in-out infinite}
+.seal svg{width:28px;fill:#ffd0db;filter:drop-shadow(0 1px 0 #6f0b20)}
+.seal:hover{transform:scale(1.08)}
+@keyframes glow{0%,100%{box-shadow:0 6px 14px #0008,0 0 0 0 #ff86a655}50%{box-shadow:0 6px 14px #0008,0 0 0 14px #ff86a600}}
+.locked .seal{opacity:0;transform:scale(.3);pointer-events:none}
+.open .seal{opacity:0;transform:scale(.4);pointer-events:none}
+.shake{animation:shake .5s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.hint{margin:0;font-family:Kalam,cursive;font-size:19px;min-height:1.6em;color:#ffe3ea}
+.open~.hint{opacity:0;transition:opacity .4s}
+.lock{display:none;gap:10px;justify-items:center;width:min(86vw,320px)}
+.locked~.lock{display:grid}
+.locked~.hint{display:none}
+.lock label{font-family:Kalam,cursive;font-size:19px;color:#ffe3ea}
+.lock .row{display:flex;gap:8px;width:100%}
+.lock input{flex:1;min-height:46px;font-size:16px;padding:0 14px;border-radius:999px;border:1.5px solid #e9c47e88;background:#2a0611aa;color:var(--snow);text-align:center}
+.lock input::placeholder{color:#ffd7e088}
+.lock button{min-height:46px;padding:0 18px;border-radius:999px;border:0;cursor:pointer;background:linear-gradient(180deg,#e0445f,#a5132f);color:#fff3ee;box-shadow:0 4px 10px #0006}
+.lock button:disabled{opacity:.6;cursor:wait}
+.lock .err{min-height:1.4em;margin:0;font-size:14px;color:#ffc2d1}
+</style>
+<section class="hero">
+  <p class="sub">Für dich, mein Schatz</p>
+  <h1>Unser erstes Weihnachten</h1>
+  <div class="stage locked" id="stage">
+    <div class="frame"></div>
+    <div class="inside"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#heart"/></svg></div>
+    <div class="door">
+      <div class="face">
+        <div class="panel"></div>
+        <div class="num"><span>20</span></div>
+        <div class="panel"></div>
+        <i class="knob"></i>
+      </div>
+      <div class="back"></div>
+    </div>
+    <button class="seal" id="seal" aria-label="Türchen öffnen"><svg viewBox="0 0 24 24"><use href="#heart"/></svg></button>
+  </div>
+  <form class="lock" id="lock" autocomplete="off">
+    <label for="pw">Das Türchen ist verschlossen. Wie lautet das Passwort?</label>
+    <div class="row">
+      <input id="pw" type="password" placeholder="Passwort" required>
+      <button id="go">Aufschließen</button>
+    </div>
+    <p class="err" id="err" role="alert"></p>
+  </form>
+  <p class="hint" id="hint">Tipp auf das Herz, um dein Türchen zu öffnen</p>
+</section>
+
+<style>
+.gift{display:none;padding:10px max(5vw,16px) 80px;max-width:760px;margin:0 auto}
+.gift.show{display:block;animation:rise .9s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}}
+.letter{position:relative;color:var(--ink);border-radius:6px;padding:clamp(28px,5vw,50px);transform:rotate(-.6deg);font-family:Kalam,cursive;font-size:clamp(19px,2.6vw,22px);line-height:1.6;
+  background:radial-gradient(circle at 15% 8%,#fff1e2 0,transparent 55%),radial-gradient(circle at 90% 95%,#eeb3a4 0,transparent 50%),linear-gradient(165deg,#fbe2cf,#f4c9b6);
+  box-shadow:0 24px 50px -18px #000a,inset 0 0 50px #c9566f33}
+.letter::before{content:"";position:absolute;inset:10px;border:1.5px dashed #b23a5866;border-radius:3px;pointer-events:none}
+.letter p{margin:0 0 .9em}
+.letter .sign{text-align:right;margin:0;color:#8f1d3b}
+.letter .stamp{position:absolute;left:clamp(22px,4vw,40px);bottom:clamp(20px,3.5vw,36px);width:38px;fill:#c9566f;opacity:.55;transform:rotate(-14deg)}
+.song{margin-top:clamp(40px,6vw,60px);text-align:center}
+.song h2{margin:0 0 20px;font-weight:400;font-size:clamp(28px,5vw,38px);line-height:1.1;text-wrap:balance}
+.tv{position:relative;border-radius:14px;padding:10px;background:linear-gradient(160deg,#8a4c2e,var(--wood));box-shadow:0 26px 50px -18px #000b}
+.tv video{display:none;width:100%;border-radius:8px;background:#000;max-height:80svh}
+.empty,.loading{display:none;aspect-ratio:16/9;border-radius:8px;background:radial-gradient(circle at 50% 40%,#7a1a33,#2b0611);place-items:center;align-content:center;gap:6px;padding:20px}
+.empty svg,.loading svg{width:54px;fill:var(--rose);animation:beat 1.6s ease-in-out infinite}
+.empty b{font-weight:400;font-size:20px}
+.empty span,.loading span{font-family:Kalam,cursive;color:#ffd7e0;font-size:17px}
+.tv.ready video{display:block}.tv.noVideo .empty{display:grid}.tv.busy .loading{display:grid}
+.end{margin:48px 0 0;text-align:center;font-family:Kalam,cursive;font-size:22px;color:#ffe3ea}
+.again{margin-top:14px;background:none;border:1.5px solid #e9c47e88;border-radius:999px;padding:10px 20px;min-height:44px;cursor:pointer;color:var(--gold)}
+.again:hover{background:#e9c47e1a}
+</style>
+<section class="gift" id="gift"></section>
+
+</main>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="heart" viewBox="0 0 24 24"><path d="M12 21.2S3.4 15.9 1.6 10.6C.4 7 2.6 3.4 6.3 3.4c2.4 0 4.2 1.4 5.7 3.5 1.5-2.1 3.3-3.5 5.7-3.5 3.7 0 5.9 3.6 4.7 7.2C20.6 15.9 12 21.2 12 21.2z"/></symbol></svg>
+
+<style>
+.h{position:fixed;left:0;top:0;pointer-events:none;z-index:5;width:var(--s);height:var(--s);fill:var(--c)}
+.burst{animation:burst var(--d) cubic-bezier(.15,.7,.3,1) forwards}
+@keyframes burst{from{transform:translate(var(--x0),var(--y0)) scale(.2) rotate(0);opacity:1}70%{opacity:1}to{transform:translate(var(--x1),var(--y1)) scale(1) rotate(var(--r));opacity:0}}
+.float{animation:float var(--d) linear forwards}
+@keyframes float{from{transform:translate(var(--x0),105vh);opacity:0}10%{opacity:.85}90%{opacity:.85}to{transform:translate(var(--x1),-10vh);opacity:0}}
+</style>
+<script>
+{
+  // ⚙️ Einstellungen
+  const SPERRE = false;                       // true = Türchen geht erst am 4. Advent auf
+  const AB = new Date(2026, 11, 20);          // 20. Dezember 2026
+
+  // 🔒 Verschlüsselter Inhalt (wird vom Build-Skript eingesetzt)
+  const P = {"salt":"+W2w9I51vGXuv+/F9QfrcA==","iter":250000,"iv":"Emo7wRKsd/u2/bUl","ct":"4bvB0I52+sxPwIMyS25AzhrQoFA6Z3E1MhHry+qH4Pi7VBaYuqo4dUSy+lKHHIXr4i+wxEl9lcSkn6huBO8+UoB1T0RCfFSV2Co7qBDjP1KCUi5BQx3Y/rPOTyiJMPY3b1LP0fGpm0oqudHTfN13T6wiF4TFDSISUSREP3YsXkUNAKKGqUQEg3nlyWfswfsnDobB+/4E9fZHl/xuw1dQpSbPEgY4YfC5M0hj8BfHnR3vc0/4iDKRJxknnAe5NVZVaBwh5p1r/KwT33r8ko2grKHMunIUZA3+1oaMSWZ9ocDsvr0N9GStdw3sMFfBSh990XVII7uRVr9ehkjrDNOmwMc+4iLrS4Tmiq00huCwyErWW55Oitkcm8Ju07aZZjtrnLcrVRL2gUdYEjYEv6Bq8R40gPM7Emb5az7jRh4b0ROFpyuKRPRuTpL0nnHsad+7k+qPCV9wS7THZYiOCIn0+5h6WfBmYI4mmT/UWzEfZIS65jYsvYe9RvYTlgpEDoEVPZ2/HSk+FnrgU4OdYJKlQVgvS3TXtQEtTQ6t1NBvOb5dFO5JaI+9DcpeD2SgL2X8kxVbiP9mt4xVpREaXdo7Me3dsNAtOlP+mL8nbDHA/Tn6PPQ8yMBBSLD7wQ6SpCjCHFhQtclVm7yVrIv9W2Tip8UTpLIi2sYbUuKpPF6tJ7JFjCK91cQ3ONzFov2DcY/KUcMv/r+uuTuSXcS/ZSiT/x3l3Se//XCdfIouHH9tfKnegIJbjvlkfLGJOqBD1LrejpkiLQbaYTfLy1t3DGFDjefSjhs5dnHVPeIlUvlQ+5OxPjuO91eKgjyZNoV3iMrBpTj1xB6/Ls7JuBuO2FMkjHZOjQoHSjW4Tcp2tVklh4qeoYEMDgbBPYQTCAiw2LcRKcSrmN6F4MF0BMxilEMAlXc4vbqxW79NzKkXOhLS888Gp9guRGQMFRqHefZ5yrvjw+7W8PuBDToo0hedkmkNFBEdK4WEvZDBWuKP7wMV2R1Uy3QVyoPkfJ6QUtCHqjo7W1OpKCpXObLB8ZxDmkXy0pIWkQXPGfiDI4l2N2sTbaYNnoe9J17zEeD62yvKVsokiiaqsFSHZgP21Fdnr36mOHwmgNWDpz5dwUVU9xTNK1gBWyWJMq/jvAEYYvxbZL/iW9xa/O9MUc6S6zhTT2EHjZ171nFi4zH8jwA9y929FRfz4iLMFMlxM2M5TNXtZ/QlHil3l+XQoeCiPaPIfkWSXoCuzUCdh3CBltWQTUxlglNzOT660V47aQA3JueDY59WtjnwZG5Bs9KgJmH0Us9t3qTel2sPWHXeRMTpmy7NdeSLT082Pr3cHnncTfnEL6hZejNiZGyqJEnR2ckoBk2ADURNuqDTyLE/94GVoBlG7tzNAM1Xj4fbUpZVpsrSSMp5IntmQV5uQNuLGArYODRSANQRGEP1jzIr2i3MyZzlk+bogEcrlFrmjkPCCm4zeJBIP/ooO6NP54lbR/H5a9ebi6gGjzSOs9G//3DmE2CIS2hcK0+N/D5NEhMbgMN92Tnf3lWDf1C6y5UDGLjolJjxV0gGpBbcTb0Mgz4hZvfrhhcObVEPFbpA8DGO/7vrUV0z5zhbkOGymnb9Iq74gNIT6j+Ie4Wr91qDvXTVBA==","video":null};
+  const STORE = 'advent.k';
+
+  const $ = id => document.getElementById(id);
+  const stage = $('stage'), seal = $('seal'), hint = $('hint'), gift = $('gift'), lock = $('lock');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const colors = ['#ff86a6', '#ff5c85', '#ffc2d1', '#e9c47e', '#fff3ee'];
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const NS = 'http://www.w3.org/2000/svg';
+  const b64 = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+  const ls = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
+
+  // ---------- Entschlüsseln ----------
+  let key = null;
+  const importRaw = raw => crypto.subtle.importKey('raw', raw, 'AES-GCM', true, ['decrypt']);
+  async function fromPassword(pw) {
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(P.salt), iterations: P.iter, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, true, ['decrypt']);
+  }
+  const dec = (k, iv, data) => crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(iv) }, k, data);
+
+  async function unlock(k) {
+    const html = new TextDecoder().decode(await dec(k, P.iv, b64(P.ct)));
+    key = k;
+    const raw = new Uint8Array(await crypto.subtle.exportKey('raw', k));
+    ls.set(STORE, btoa(String.fromCharCode(...raw)));
+    gift.innerHTML = html;
+    setupGift();
+    stage.classList.remove('locked');
+    if (SPERRE && daysLeft() > 0) hint.textContent = 'Dein Türchen zum 4. Advent';
+    loadVideo();
+  }
+
+  async function auto() {
+    const m = location.hash.match(/k=([\w-]+)/);
+    if (m) history.replaceState(null, '', location.pathname + location.search);
+    for (const s of [m && m[1], ls.get(STORE)]) {
+      if (!s) continue;
+      try { await unlock(await importRaw(b64(s))); return; } catch {}
+    }
+    $('pw').focus({ preventScroll: true });
+  }
+
+  lock.addEventListener('submit', async e => {
+    e.preventDefault();
+    const go = $('go'), err = $('err');
+    go.disabled = true; err.textContent = '';
+    try { await unlock(await fromPassword($('pw').value)); }
+    catch {
+      err.textContent = 'Das Passwort passt leider nicht. Versuch es noch einmal.';
+      lock.classList.remove('shake'); void lock.offsetWidth; lock.classList.add('shake');
+    }
+    go.disabled = false;
+  });
+
+  async function loadVideo() {
+    const tv = $('tv'), vid = $('vid'), prog = $('prog');
+    if (!P.video) { tv.classList.add('noVideo'); return; }
+    tv.classList.add('busy');
+    try {
+      const r = await fetch(P.video.file);
+      if (!r.ok) throw 0;
+      const total = +r.headers.get('Content-Length') || P.video.size;
+      const rd = r.body.getReader(), parts = []; let got = 0;
+      for (;;) {
+        const { done, value } = await rd.read();
+        if (done) break;
+        parts.push(value); got += value.length;
+        prog.textContent = `Dein Lied lädt … ${Math.min(99, Math.round(got / total * 100))} %`;
+      }
+      const buf = new Uint8Array(got); let o = 0;
+      for (const p of parts) { buf.set(p, o); o += p.length; }
+      const plain = await dec(key, P.video.iv, buf);
+      vid.src = URL.createObjectURL(new Blob([plain], { type: P.video.type }));
+      tv.classList.replace('busy', 'ready');
+    } catch { tv.classList.replace('busy', 'noVideo'); }
+  }
+
+  // ---------- Herzen ----------
+  function heart(cls, vars, ms) {
+    const s = document.createElementNS(NS, 'svg');
+    s.setAttribute('viewBox', '0 0 24 24');
+    s.setAttribute('class', 'h ' + cls);
+    const u = document.createElementNS(NS, 'use');
+    u.setAttribute('href', '#heart');
+    s.appendChild(u);
+    for (const k in vars) s.style.setProperty('--' + k, vars[k]);
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), ms + 100);
+  }
+  function burst(x, y, n) {
+    if (still) return;
+    for (let i = 0; i < n; i++) {
+      const a = rnd(0, Math.PI * 2), dist = rnd(80, Math.min(innerWidth, 700) * 0.6), d = rnd(1100, 2000), s = rnd(14, 34);
+      heart('burst', {
+        s: s + 'px', c: colors[i % colors.length], d: d + 'ms', r: rnd(-60, 60) + 'deg',
+        x0: (x - s / 2) + 'px', y0: (y - s / 2) + 'px',
+        x1: (x - s / 2 + Math.cos(a) * dist) + 'px', y1: (y - s / 2 + Math.sin(a) * dist - 60) + 'px'
+      }, d);
+    }
+  }
+  function floatOne() {
+    const s = rnd(12, 30), d = rnd(7000, 12000), x = rnd(0, innerWidth - s);
+    heart('float', { s: s + 'px', c: colors[Math.floor(rnd(0, 3))], d: d + 'ms', x0: x + 'px', x1: (x + rnd(-80, 80)) + 'px' }, d);
+  }
+
+  // ---------- Türchen ----------
+  function daysLeft() {
+    const t = new Date(); t.setHours(0, 0, 0, 0);
+    return Math.round((AB - t) / 864e5);
+  }
+  let opened = false;
+  function openDoor() {
+    if (opened || !key) return;
+    if (SPERRE && daysLeft() > 0) {
+      const n = daysLeft();
+      stage.classList.remove('shake'); void stage.offsetWidth; stage.classList.add('shake');
+      hint.textContent = n === 1 ? 'Noch 1 Tag Geduld, dann darfst du rein ♡' : `Noch ${n} Tage Geduld, am 20. Dezember darfst du rein ♡`;
+      return;
+    }
+    opened = true;
+    stage.classList.add('open');
+    const r = stage.getBoundingClientRect();
+    setTimeout(() => burst(r.left + r.width / 2, r.top + r.height / 2, 46), 450);
+    setTimeout(() => burst(r.left + r.width / 2, r.top + r.height / 2, 24), 1100);
+    setTimeout(() => gift.classList.add('show'), 1500);
+    setTimeout(() => gift.scrollIntoView({ behavior: still ? 'auto' : 'smooth' }), 2400);
+    if (!still) setInterval(floatOne, 900);
+  }
+  seal.addEventListener('click', openDoor);
+  stage.addEventListener('click', e => { if (!seal.contains(e.target)) openDoor(); });
+  document.addEventListener('click', e => {
+    if (opened && !e.target.closest('video,button,.stage')) burst(e.clientX, e.clientY, 9);
+  });
+  function setupGift() {
+    $('more').addEventListener('click', e => {
+      const r = e.currentTarget.getBoundingClientRect();
+      burst(r.left + r.width / 2, r.top, 40);
+    });
+  }
+
+  // ---------- Schneefall ----------
+  const c = $('snow'), x = c.getContext('2d');
+  let flakes = [];
+  function size() {
+    c.width = innerWidth * devicePixelRatio; c.height = innerHeight * devicePixelRatio;
+    x.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+    flakes = Array.from({ length: Math.round(innerWidth / 9) }, () => ({ x: rnd(0, innerWidth), y: rnd(0, innerHeight), r: rnd(.8, 2.8), v: rnd(.3, 1.1), w: rnd(0, 6) }));
+  }
+  function tick() {
+    x.clearRect(0, 0, innerWidth, innerHeight);
+    x.fillStyle = '#fff3eecc';
+    for (const f of flakes) {
+      f.y += f.v; f.w += .01; f.x += Math.sin(f.w) * .3;
+      if (f.y > innerHeight + 4) { f.y = -4; f.x = rnd(0, innerWidth); }
+      x.beginPath(); x.arc(f.x, f.y, f.r, 0, 7); x.fill();
+    }
+    if (!still) requestAnimationFrame(tick);
+  }
+  let lastW = innerWidth;
+  addEventListener('resize', () => { if (innerWidth !== lastW) { lastW = innerWidth; size(); } });
+  size(); tick();
+
+  auto();
+}
+</script>
+</body>
+</html>
