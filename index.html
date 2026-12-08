@@ -36,23 +36,19 @@ button,input{font:inherit;color:inherit}
 .hero h1{margin:0;font-weight:400;font-size:clamp(30px,6vw,46px);line-height:1.05;text-wrap:balance}
 .hero p.sub{margin:0;font-family:Kalam,cursive;font-size:20px;color:var(--gold)}
 .stage{position:relative;width:min(74vw,330px);aspect-ratio:3/4.3;perspective:1400px}
-.frame{position:absolute;inset:-14px;border-radius:14px 14px 8px 8px;background:linear-gradient(160deg,#8a4c2e,var(--wood) 60%,#4f2917);box-shadow:0 30px 60px -20px #0009,inset 0 0 0 2px #ffffff14}
-.inside{position:absolute;inset:0;border-radius:8px;overflow:hidden;background:radial-gradient(circle at 50% 45%,#fff2c9,var(--gold) 30%,#c9566f 75%,#7a1a33);display:grid;place-items:center;box-shadow:inset 0 0 40px #0006}
+.inside{position:absolute;inset:0;border-radius:6px;overflow:hidden;background:radial-gradient(circle at 50% 45%,#fff2c9,var(--gold) 30%,#c9566f 75%,#7a1a33);display:grid;place-items:center;box-shadow:inset 0 0 40px #0006}
 .inside svg{width:46%;fill:var(--snow);filter:drop-shadow(0 0 18px #fff8);transform:scale(.2);opacity:0;transition:transform .9s cubic-bezier(.3,1.6,.5,1) .5s,opacity .4s .5s}
 .open .inside svg{transform:scale(1);opacity:1;animation:beat 1.4s ease-in-out 1.6s infinite}
 @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.12)}30%{transform:scale(1)}45%{transform:scale(1.08)}}
 .door{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;transition:transform 1.3s cubic-bezier(.6,.05,.25,1)}
 .open .door{transform:rotateY(-112deg)}
-.face{position:absolute;inset:0;border-radius:8px;backface-visibility:hidden;background:linear-gradient(115deg,var(--fir2),var(--fir) 55%,#173a2b);box-shadow:inset 0 0 0 1px #ffffff1f,inset -10px 0 24px #0004;display:grid;grid-template-rows:1fr auto 1fr;padding:9% 10%}
-.back{position:absolute;inset:0;border-radius:8px;transform:rotateY(180deg);backface-visibility:hidden;background:linear-gradient(90deg,#173a2b,#244f3d)}
-.panel{border:1.5px solid #e9c47e66;border-radius:6px;box-shadow:inset 0 0 0 5px #00000014}
-.num{margin:10% 0;display:grid;place-items:center}
-.num span{display:grid;place-items:center;width:58%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3a7358,var(--fir));border:2px solid var(--gold);font-size:clamp(46px,14vw,68px);color:var(--gold);text-shadow:0 2px 0 #0005,0 0 14px #e9c47e55;line-height:1}
-.knob{position:absolute;right:7%;top:50%;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff0c4,var(--gold) 50%,#8b6a2c);box-shadow:0 2px 3px #0007}
-.seal{position:absolute;right:-30px;top:calc(50% - 30px);width:62px;height:62px;border:0;border-radius:50%;cursor:pointer;background:radial-gradient(circle at 38% 32%,#e0445f,#a5132f 60%,#6f0b20);box-shadow:0 6px 14px #0008,inset 0 -3px 6px #0005,inset 0 2px 4px #fff3;display:grid;place-items:center;z-index:3;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .4s;animation:glow 2.2s ease-in-out infinite}
-.seal svg{width:28px;fill:#ffd0db;filter:drop-shadow(0 1px 0 #6f0b20)}
-.seal:hover{transform:scale(1.08)}
-@keyframes glow{0%,100%{box-shadow:0 6px 14px #0008,0 0 0 0 #ff86a655}50%{box-shadow:0 6px 14px #0008,0 0 0 14px #ff86a600}}
+.face{position:absolute;inset:0;border-radius:6px;backface-visibility:hidden;background:#f3e6d6;box-shadow:0 18px 40px -16px #000a,inset -10px 0 24px #7a1a3312;display:grid;place-items:center}
+.face::before{content:"";position:absolute;inset:12px;border-radius:3px;border:1px solid #7a1a3340}
+.face span{font-size:clamp(58px,17vw,80px);line-height:1;color:#7a1a33}
+.back{position:absolute;inset:0;border-radius:6px;transform:rotateY(180deg);backface-visibility:hidden;background:#e4d3c0}
+.seal{position:absolute;right:calc(9% - 11px);top:calc(50% - 22px);width:44px;height:44px;border:0;padding:0;background:none;cursor:pointer;display:grid;place-items:center;z-index:3;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .4s}
+.seal svg{width:22px;fill:#c41e3f;filter:drop-shadow(0 1px 1px #0004);animation:beat 1.8s ease-in-out infinite}
+.seal:hover{transform:scale(1.15)}
 .locked .seal{opacity:0;transform:scale(.3);pointer-events:none}
 .open .seal{opacity:0;transform:scale(.4);pointer-events:none}
 .shake{animation:shake .5s}
@@ -74,15 +70,9 @@ button,input{font:inherit;color:inherit}
   <p class="sub">Für dich, mein Schatz</p>
   <h1>Unser erstes Weihnachten</h1>
   <div class="stage locked" id="stage">
-    <div class="frame"></div>
     <div class="inside"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#heart"/></svg></div>
     <div class="door">
-      <div class="face">
-        <div class="panel"></div>
-        <div class="num"><span>20</span></div>
-        <div class="panel"></div>
-        <i class="knob"></i>
-      </div>
+      <div class="face"><span>20</span></div>
       <div class="back"></div>
     </div>
     <button class="seal" id="seal" aria-label="Türchen öffnen"><svg viewBox="0 0 24 24"><use href="#heart"/></svg></button>
@@ -142,7 +132,7 @@ button,input{font:inherit;color:inherit}
   const AB = new Date(2026, 11, 20);          // 20. Dezember 2026
 
   // 🔒 Verschlüsselter Inhalt (wird vom Build-Skript eingesetzt)
-  const P = {"salt":"+W2w9I51vGXuv+/F9QfrcA==","iter":250000,"iv":"Emo7wRKsd/u2/bUl","ct":"4bvB0I52+sxPwIMyS25AzhrQoFA6Z3E1MhHry+qH4Pi7VBaYuqo4dUSy+lKHHIXr4i+wxEl9lcSkn6huBO8+UoB1T0RCfFSV2Co7qBDjP1KCUi5BQx3Y/rPOTyiJMPY3b1LP0fGpm0oqudHTfN13T6wiF4TFDSISUSREP3YsXkUNAKKGqUQEg3nlyWfswfsnDobB+/4E9fZHl/xuw1dQpSbPEgY4YfC5M0hj8BfHnR3vc0/4iDKRJxknnAe5NVZVaBwh5p1r/KwT33r8ko2grKHMunIUZA3+1oaMSWZ9ocDsvr0N9GStdw3sMFfBSh990XVII7uRVr9ehkjrDNOmwMc+4iLrS4Tmiq00huCwyErWW55Oitkcm8Ju07aZZjtrnLcrVRL2gUdYEjYEv6Bq8R40gPM7Emb5az7jRh4b0ROFpyuKRPRuTpL0nnHsad+7k+qPCV9wS7THZYiOCIn0+5h6WfBmYI4mmT/UWzEfZIS65jYsvYe9RvYTlgpEDoEVPZ2/HSk+FnrgU4OdYJKlQVgvS3TXtQEtTQ6t1NBvOb5dFO5JaI+9DcpeD2SgL2X8kxVbiP9mt4xVpREaXdo7Me3dsNAtOlP+mL8nbDHA/Tn6PPQ8yMBBSLD7wQ6SpCjCHFhQtclVm7yVrIv9W2Tip8UTpLIi2sYbUuKpPF6tJ7JFjCK91cQ3ONzFov2DcY/KUcMv/r+uuTuSXcS/ZSiT/x3l3Se//XCdfIouHH9tfKnegIJbjvlkfLGJOqBD1LrejpkiLQbaYTfLy1t3DGFDjefSjhs5dnHVPeIlUvlQ+5OxPjuO91eKgjyZNoV3iMrBpTj1xB6/Ls7JuBuO2FMkjHZOjQoHSjW4Tcp2tVklh4qeoYEMDgbBPYQTCAiw2LcRKcSrmN6F4MF0BMxilEMAlXc4vbqxW79NzKkXOhLS888Gp9guRGQMFRqHefZ5yrvjw+7W8PuBDToo0hedkmkNFBEdK4WEvZDBWuKP7wMV2R1Uy3QVyoPkfJ6QUtCHqjo7W1OpKCpXObLB8ZxDmkXy0pIWkQXPGfiDI4l2N2sTbaYNnoe9J17zEeD62yvKVsokiiaqsFSHZgP21Fdnr36mOHwmgNWDpz5dwUVU9xTNK1gBWyWJMq/jvAEYYvxbZL/iW9xa/O9MUc6S6zhTT2EHjZ171nFi4zH8jwA9y929FRfz4iLMFMlxM2M5TNXtZ/QlHil3l+XQoeCiPaPIfkWSXoCuzUCdh3CBltWQTUxlglNzOT660V47aQA3JueDY59WtjnwZG5Bs9KgJmH0Us9t3qTel2sPWHXeRMTpmy7NdeSLT082Pr3cHnncTfnEL6hZejNiZGyqJEnR2ckoBk2ADURNuqDTyLE/94GVoBlG7tzNAM1Xj4fbUpZVpsrSSMp5IntmQV5uQNuLGArYODRSANQRGEP1jzIr2i3MyZzlk+bogEcrlFrmjkPCCm4zeJBIP/ooO6NP54lbR/H5a9ebi6gGjzSOs9G//3DmE2CIS2hcK0+N/D5NEhMbgMN92Tnf3lWDf1C6y5UDGLjolJjxV0gGpBbcTb0Mgz4hZvfrhhcObVEPFbpA8DGO/7vrUV0z5zhbkOGymnb9Iq74gNIT6j+Ie4Wr91qDvXTVBA==","video":null};
+  const P = {"salt":"+W2w9I51vGXuv+/F9QfrcA==","iter":250000,"iv":"6OOYILua3xIOhZRF","ct":"gl8SSH2O0v9z6F+5IGF+IvhKgJ8kJgfvuJQuUePlhl5JJFJhU5w4GbYRG7DkTPZ79iHa0WYIaz+2UgWJrhic3rIfIwdrae2rECXartDYWJv16MOQGiJoIXN8/0QB7n5DqLGJ0EjKCnpioqjrRnAwNlptYOTpAngRZHwoaGUOgLOIyn/ZmPporCC6OEtXTLLGrwHMR05uHGC2CIyvdPUy7G6FsXxQ0uH59nh8i28IkNHTQi9/vVfERlp849blBjPaheJPLhMrPBi+zmVlUuKLNplyC6EX4IBFf+Sv/8aDWlEzQwMyvKtVTNcATCyTrL/XWRDx4jDXdfli8mVlQ0OEbic913O4ku7/k9YmpuDmbUU4kYb5bvlFWJwhepj2X3aXFlnToAL80MCQQtUWUp3aqKo0RTa/0ElijLpv0MmLsKo755v+zxy0ftN5SEXqANMA4nCZw5JBRrcs5ODnmg5aWXzf+YV/jiOmR5Mgq3UoZntcG5o1IPJr5t+nu+3VzQhIbAq6oScS4EDrh33j9BfYkDkF1O53dJRMJowdYfkvgyYjMHUlFgi/wVTbnlbtBi1xQ6UlIjxo4UCWzGg6rQxc4Fs2gXf9kT/oEpL6N4AfwNWUwPJ+l++tPLvzYJgfsKRGo+okeQp/n2Gl6jwDmb3NExNWpSDQbyd+TeqrHX8qlHRF3HiSnaEKs8ODEtowJIaOkH/EAlOuMsyN8P/zaUcYp04/ET/HaQG6gH+VfyR1zrWm+WUmBmrebHf26xmgA3Hdf/EaUBeiHqDm7MtxEFuNapYkZb1EyRN50SlJ1taquiJa4WKWPjMSnQOb2U0i0ZBgpr0ahuvcPE5/6offWnlFRnarWU/8rU5cOwkPkaK5MzeWLCU41u9Rw77OAFMqrZrMuF+7yZ1oh1jidIOHTi06DtFBnhlIE2h4cSChNN9xuOx+JeR24StCJZ7WZfLLr3rw5uMRvgpzv2S/wDva3EhjbTjwVejwIPdiig/LIshFTQkohYc4LpDQOXy3PRNgY5sPljj1Tb52A1x2fhgAAa+BBFTMB7ZGE6LPdAX6a13Lbb44faBH+Ucbl9Ep1e+VcRVSoU+COP8xKB4FhXq6884uWxesnqP8C00OBIvrUN1ifBfj3Cqa2aoVfeKBfiGbLH2+0wfwKpoP5XX/bx7mp+I+1jEpeqp6u3xCJ3qJ1Gb+7ffHFv61uZ9RCjfAMeuuXxRWGtAc3NbB7UubKfW7v6eUlhvsL7Aj3EwThr0AJz0jHm1CIWXfSn4fBCVLXdc07A/ntjqSA6EKEcGZpt9PkdUG6JJVBoF2t85MGK3Qh+HKaVlnRbx3WRdm0u8IEYc++kWa2n9eEWQVX+0wdHAUvYflF5ju9dKxxabtKqwgVMAApELLkLIJpOsJcBZ9H/vYpZZ6cuMo+G9kZQ6P9ahLrwMELt9HLgWEVBwXOIqILLDzwi4qhcGFxGSY3AQklQUZBnrGdA2vhvpDbG+23gYUn7/QXEPyMiuDx2zkvrQYgCLRlbdxEpHeeQpWvM3RJYqfkxOF4k6v38J8Vh7Dx5sl33Ez5T+m9VCVodrT1Cyy1fHfzoMSDunk9NcngJ9/EpP0y8xRbLDAgYc60D77YDTjFb7sB7jCzGiUebWyQAEx9A==","video":null};
   const STORE = 'advent.k';
 
   const $ = id => document.getElementById(id);
